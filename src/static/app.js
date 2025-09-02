@@ -19,12 +19,29 @@ document.addEventListener("DOMContentLoaded", () => {
         activityCard.className = "activity-card";
 
         const spotsLeft = details.max_participants - details.participants.length;
+        // test comment
+        // Build participants list HTML
+        let participantsHTML = `
+          <div class="activity-participants">
+            <h5>Participants</h5>
+            <ul>
+              ${
+                details.participants.length > 0
+                  ? details.participants.map(
+                      participant => `<li>${participant}</li>`
+                    ).join("")
+                  : `<li><em>No participants yet</em></li>`
+              }
+            </ul>
+          </div>
+        `;
 
         activityCard.innerHTML = `
           <h4>${name}</h4>
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          ${participantsHTML}
         `;
 
         activitiesList.appendChild(activityCard);
